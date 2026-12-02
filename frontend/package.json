@@ -1,0 +1,12 @@
+{
+  "name": "devops-docker-frontend",
+  "version": "1.0.0",
+  "description": "Node.js + Express frontend communicating with Flask backend in Docker Compose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

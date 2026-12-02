@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Full-Stack Form (Express + Flask)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 28px 32px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); width: 100%; max-width: 440px; }
+    h2 { margin-top: 0; color: #1e293b; }
+    p.sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #334155; font-size: 14px; }
+    input, select, textarea { width: 100%; padding: 10px; margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    button { width: 100%; padding: 11px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .error { background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 6px; margin-bottom: 14px; display: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student Registration Form</h2>
+    <p class="sub">Node.js/Express Frontend &rarr; Flask Backend (Docker Compose)</p>
+    <div id="errorBox" class="error"></div>
+    <form id="registrationForm">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" placeholder="Bharat Nage" required />
+
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" placeholder="bharat@example.com" required />
+
+      <label for="course">Track</label>
+      <select id="course" name="course">
+        <option value="DevOps">DevOps Engineering</option>
+        <option value="Cloud">Cloud & Containers</option>
+        <option value="FullStack">Full-Stack Development</option>
+      </select>
+
+      <label for="message">Notes</label>
+      <textarea id="message" name="message" rows="3" placeholder="Enter additional details..."></textarea>
+
+      <button type="submit">Submit to Flask Backend</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById("errorBox");
+      errorBox.style.display = "none";
+
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        course: document.getElementById("course").value,
+        message: document.getElementById("message").value
+      };
+
+      try {
+        const res = await fetch("/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          window.location.href = "/success";
+        } else {
+          errorBox.textContent = data.error || "Submission failed.";
+          errorBox.style.display = "block";
+        }
+      } catch (err) {
+        errorBox.textContent = "Network error: " + err.message;
+        errorBox.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
